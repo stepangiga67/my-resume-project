@@ -1,0 +1,142 @@
+// 1. Змінні (Твоє Завдання 1)
+$bg-color: #fcf8e3;      // Ніжно-жовтий фон
+$brand-color: #003366;   // Темно-синій для заголовків та рамок
+
+// 2. Основні стилі
+body {
+    background-color: $bg-color;
+    font-family: 'Verdana', sans-serif;
+    color: #333;
+    line-height: 1.6;
+    margin: 40px;
+    text-align: center;
+}
+
+// Стиль для меню навігації
+nav {
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+
+    a {
+        text-decoration: none;
+        color: $brand-color;
+        font-weight: bold;
+        margin: 0 10px;
+        &:hover {
+            color: orange; // Колір при наведенні
+        }
+    }
+}
+
+// Стиль для блоків (Завдання 2)
+h1, h2 {
+    color: $brand-color;
+    text-transform: uppercase;
+}
+
+.about {
+    background-color: white;
+    padding: 25px;
+    border-radius: 15px; // Закруглені кути
+    border: 2px solid $brand-color;
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+img {
+    border-radius: 50%; // Робимо фото круглим
+    border: 3px solid $brand-color;
+}
+// Стилі для галереї
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.wrapper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); // 3 колонки за замовчуванням
+    gap: 1rem;
+}
+
+.card {
+    border: 1px solid #003366;
+    border-radius: 0.5rem;
+    padding: 5px;
+    background: white;
+    text-align: center;
+
+    img {
+        width: 100%;
+        height: auto;
+        border-radius: 0.3rem; // трохи закруглимо і фото
+    }
+
+    h2 {
+        font-size: 1.2rem;
+        margin: 10px 0;
+    }
+
+    p {
+        font-size: 0.9rem;
+        color: #666;
+    }
+}// Адаптивність прямо тут
+@media screen and (max-width: 992px) {
+    .wrapper {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    .wrapper {
+        grid-template-columns: repeat(1, 1fr) !important;
+    }
+}
+/* Загальний стиль для контейнера статів */
+.rpg-stats {
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    max-width: 500px;
+    margin: 20px auto;
+    text-align: left;
+}
+
+.stat-row {
+    margin-bottom: 15px;
+    span {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+        color: #333;
+    }
+}
+
+/* Сіра основа смужки */
+.progress-bar {
+    background: #e0e0e0;
+    border-radius: 10px;
+    height: 20px;
+    width: 100%;
+    overflow: hidden; // щоб заповнення не вилазило за краї
+}
+
+/* Спільний стиль для заповнення */
+.fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 1s ease-in-out; // додає плавну анімацію
+}
+
+/* Унікальні кольори та довжина */
+.creativity { width: 95%; background: #f1c40f; } // Жовтий
+.logic      { width: 85%; background: #3498db; } // Синій
+.strength   { width: 90%; background: #e74c3c; } // Червоний
+.magic      { width: 80%; background: #9b59b6; } // Фіолетовий
+.speed      { width: 100%; background: #2ecc71; } // Зелений
